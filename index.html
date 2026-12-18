@@ -39,6 +39,7 @@ h1 small{display:block;font-size:.52em;margin-bottom:6px}
  box-shadow:0 6px 0 #5a3a00,0 0 30px rgba(255,201,74,.5);transition:.15s}
 .btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #5a3a00,0 0 40px rgba(255,201,74,.8)}
 .btn:active{transform:translateY(6px);box-shadow:0 0 0 #5a3a00}
+#puerta input{font:400 15px/1 'Press Start 2P',monospace;text-align:center;letter-spacing:2px;text-transform:uppercase;color:var(--crema);background:#0a1a4a;border:3px solid var(--cian);border-radius:10px;padding:18px 12px;width:min(320px,90%);margin-bottom:18px;box-shadow:0 0 24px rgba(95,227,255,.3);outline:none}#puerta input:focus{box-shadow:0 0 34px rgba(95,227,255,.7)}#puerta button{cursor:pointer;display:block;margin:0 auto}#err{min-height:24px;margin-top:14px;color:#ff9a9a;font-size:15px}#descargar[hidden]{display:none}#puerta[hidden]{display:none}
 .meta{margin-top:18px;font-size:14px;opacity:.75}
 .humo{position:absolute;bottom:40px;left:50%;width:30px;height:120px;opacity:.5;pointer-events:none}
 .humo i{position:absolute;bottom:0;width:14px;height:14px;border-radius:50%;background:#cfe6ff;filter:blur(6px);animation:sube 5s infinite ease-in}
@@ -83,7 +84,13 @@ footer .px{font-size:10px;color:var(--oro);display:block;margin-bottom:12px}
     <p class="kicker px">★ Navidad 2026 ★</p>
     <h1><small>El</small>último<br>piti</h1>
     <!-- ▼▼ AQUÍ SE CAMBIA EL ENLACE DE DESCARGA (ver LEEME.md) ▼▼ -->
-    <a id="descargar" class="btn" href="https://github.com/serradoralicia/ultimo-piti/releases/latest/download/El_ultimo_piti.zip">▶ Descargar para Windows</a>
+    <div id="puerta">
+      <p class="px kicker">Introduce tu código de juego</p>
+      <input id="cod" type="text" placeholder="XXXX-XXXX-XXXX" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="ok" class="btn" type="button">Desbloquear</button>
+      <p id="err"></p>
+    </div>
+    <a id="descargar" class="btn" hidden href="https://github.com/serradoralicia/ultimo-piti/releases/latest/download/El_ultimo_piti.zip">▶ Descargar para Windows</a>
     <!-- ▲▲ ----------------------------------------------- ▲▲ -->
     <p class="meta">Para PC con Windows · 334 MB · mejor con mando de PS4 🎮</p>
   </div>
@@ -139,6 +146,14 @@ footer .px{font-size:10px;color:var(--oro);display:block;margin-bottom:12px}
 </footer>
 
 <script>
+/* código de juego */
+const HASH='6c75dfec0efd6b53642961e61a16c43413bb2bccedcf20ff38a8079047ad6143';
+async function probar(){const v=document.getElementById('cod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+if(h===HASH){document.getElementById('puerta').hidden=true;document.getElementById('descargar').hidden=false}
+else document.getElementById('err').textContent='Ese código no es correcto. Mira bien la tarjeta 😉'}
+document.getElementById('ok').onclick=probar;
+document.getElementById('cod').addEventListener('keydown',e=>{if(e.key==='Enter')probar()});
 /* nieve */
 const c=document.getElementById('nieve'),x=c.getContext('2d');let W,H,f=[];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
